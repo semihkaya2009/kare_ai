@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koç Başvurusu | KARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <header class="form-header">
+    <a class="brand compact" href="index.html"><img src="kare-logo.svg" alt="" width="44" height="44"><span><strong>KARE</strong><small>Koç başvurusu</small></span></a>
+    <a class="ghost-button" href="login.html">Giriş yap</a>
+  </header>
+  <main class="form-page">
+    <section class="form-intro" data-animate>
+      <p class="eyebrow">Rehber ve Koçluk Başvurusu</p>
+      <h1>Koç havuzu için başvuru alın.</h1>
+      <p>Haftalık görüşme, veli bilgilendirme ve değer temelli rehberlik süreçlerine uygun başvuru formu.</p>
+    </section>
+    <form class="data-form" data-api-form data-endpoint="api/applications/coach">
+      <fieldset>
+        <legend>Kişisel Bilgiler</legend>
+        <label>Ad <input name="ad" required></label>
+        <label>Soyad <input name="soyad" required></label>
+        <label>Telefon <input name="telefon" type="tel" required></label>
+        <label>E-posta <input name="email" type="email" required></label>
+        <label>Doğum Tarihi <input name="dogumTarih" type="date" required></label>
+        <label>İl <select name="il" data-city-select required><option value="">Yükleniyor...</option></select></label>
+        <label>İlçe <select name="ilce" data-district-select required disabled><option value="">Önce il seçiniz</option></select></label>
+        <label class="wide">Açık Adres <textarea name="acikAdres" rows="3" required></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Eğitim ve Deneyim</legend>
+        <label class="wide">Mezun olunan bölüm <input name="mezunBolum" required></label>
+        <label>Aktif çalışıyor musunuz?
+          <select name="aktifCalisiyorMu" required><option value="">Seçiniz</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
+        </label>
+        <label>Daha önce rehberlik yaptınız mı?
+          <select name="dahaOnceRehberlikYaptiMi" required><option value="">Seçiniz</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
+        </label>
+        <label>Çalışılan öğrenci sayısı <input name="ogrenciSayisi" type="number" min="0"></label>
+        <label class="wide">Gönüllü çalışmalar <textarea name="gonulluCalismalar" rows="3"></textarea></label>
+        <label class="wide">Sertifikalar <textarea name="sertifikalar" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Rehberlik Alanları</legend>
+        <label class="check-row"><input name="yasGruplari" value="ilkokul" type="checkbox"> İlkokul</label>
+        <label class="check-row"><input name="yasGruplari" value="ortaokul" type="checkbox"> Ortaokul</label>
+        <label class="check-row"><input name="yasGruplari" value="lise" type="checkbox"> Lise</label>
+        <label class="check-row"><input name="yasGruplari" value="universite" type="checkbox"> Üniversite</label>
+        <label class="check-row"><input name="destekAlanlari" value="akademik" type="checkbox"> Akademik</label>
+        <label class="check-row"><input name="destekAlanlari" value="motivasyon" type="checkbox"> Motivasyon</label>
+        <label class="check-row"><input name="destekAlanlari" value="sinav_rehberligi" type="checkbox"> Sınav Rehberliği</label>
+        <label class="check-row"><input name="destekAlanlari" value="kariyer_yonlendirme" type="checkbox"> Kariyer Yönlendirme</label>
+      </fieldset>
+      <button class="primary-button" type="submit">Başvuruyu gönder</button>
+      <output class="form-status" aria-live="polite"></output>
+    </form>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | KARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="panel-body">
+  <aside class="panel-sidebar">
+    <a class="brand compact" href="index.html"><img src="kare-logo.svg" alt="" width="44" height="44"><span><strong>KARE</strong><small>Yönetim</small></span></a>
+    <a class="active" href="#ozet" data-roles="admin,koc,koordinator,veli,ogrenci">Özet</a>
+    <a href="#gorevler" data-roles="admin,koc">Bugünkü Görevler</a>
+    <a href="#basvurular" data-roles="admin">Başvurular</a>
+    <a href="#kullanicilar" data-roles="admin">Kullanıcılar</a>
+    <a href="#eslestirme" data-roles="admin">Eşleştirme</a>
+    <a href="#haftalik-notlar" data-roles="admin,koc,koordinator,veli,ogrenci">Haftalık Notlar</a>
+    <a href="#koc-takip" data-roles="admin">Koç Takibi</a>
+    <a href="#geri-bildirim" data-roles="admin,koc,koordinator,veli,ogrenci">Geri Bildirim</a>
+    <a href="#raporlar" data-roles="admin">Raporlar</a>
+    <a href="#gorusmeler" data-roles="admin,koc,koordinator,veli">Görüşmeler</a>
+    <a href="#mesajlar" data-roles="admin,koc,koordinator,veli">Mesajlar</a>
+    <a href="#loglar" data-roles="admin">Loglar</a>
+    <button type="button" data-logout>Çıkış</button>
+  </aside>
+  <main class="panel-main">
+    <header class="panel-top">
+      <div>
+        <p class="eyebrow">Canlı panel</p>
+        <h1>Rehber takip merkezi</h1>
+      </div>
+      <span id="panel-user">Yükleniyor...</span>
+    </header>
+    <section id="ozet" class="panel-metrics" data-roles="admin,koc,koordinator,veli,ogrenci"></section>
+    <section class="panel-grid">
+      <article id="gorevler" class="panel-card wide-card" data-roles="admin,koc">
+        <h2>Bugünkü Görevler</h2>
+        <div id="remote-tasks" class="record-list"></div>
+      </article>
+      <article id="basvurular" class="panel-card" data-roles="admin">
+        <h2>Başvurular</h2>
+        <div class="table-wrap"><table><thead><tr><th>Tip</th><th>Ad Soyad</th><th>İl</th><th>Durum</th></tr></thead><tbody id="applications-table"></tbody></table></div>
+      </article>
+      <article id="kullanicilar" class="panel-card" data-roles="admin">
+        <h2>Kullanıcılar</h2>
+        <form class="inline-form" data-user-form>
+          <input name="name" placeholder="Ad Soyad" required>
+          <select name="role" required>
+            <option value="ogrenci">Öğrenci</option>
+            <option value="veli">Veli</option>
+            <option value="koc">Koç</option>
+            <option value="koordinator">Koordinatör</option>
+            <option value="admin">Admin</option>
+          </select>
+          <input name="phone" placeholder="Telefon" required>
+          <input name="birthDate" type="date" title="Doğum tarihi">
+          <input name="city" placeholder="İl">
+          <button type="submit">Ekle</button>
+        </form>
+        <div id="users-list" class="record-list"></div>
+      </article>
+      <article id="eslestirme" class="panel-card" data-roles="admin">
+        <h2>Eşleştirme</h2>
+        <form class="inline-form" data-assignment-form>
+          <input name="studentPhones" placeholder="Öğrenci telefonları, virgülle" required>
+          <input name="coachPhone" placeholder="Koç telefonu">
+          <input name="coordinatorPhone" placeholder="Koordinatör telefonu">
+          <button type="submit">Toplu ata</button>
+        </form>
+        <div id="assignments-list" class="record-list"></div>
+      </article>
+      <article id="haftalik-notlar" class="panel-card wide-card" data-roles="admin,koc,koordinator,veli,ogrenci">
+        <h2>Haftalık Notlar</h2>
+        <form class="inline-form" data-weekly-note-form data-roles="admin,koc">
+          <input name="studentPhone" placeholder="Öğrenci telefonu" required>
+          <input name="weekNumber" type="number" min="1" max="53" placeholder="Hafta" required>
+          <input name="internalNote" placeholder="İç not" required>
+          <input name="parentNote" placeholder="Veli notu">
+          <select name="mood"><option value="neutral">Normal</option><option value="up">İyi</option><option value="down">Düşük</option></select>
+          <input name="performance" type="number" min="1" max="5" placeholder="Puan">
+          <button type="submit">Not ekle</button>
+        </form>
+        <div id="weekly-notes-list" class="record-list"></div>
+      </article>
+      <article id="koc-takip" class="panel-card" data-roles="admin">
+        <h2>Koç Takibi</h2>
+        <form class="inline-form" data-bulk-sms-form>
+          <input name="phones" placeholder="Telefonlar, virgülle">
+          <input name="body" placeholder="SMS metni">
+          <button type="submit">Toplu SMS</button>
+        </form>
+        <div id="missing-coaches-list" class="record-list"></div>
+      </article>
+      <article id="geri-bildirim" class="panel-card" data-roles="admin,koc,koordinator,veli,ogrenci">
+        <h2>Geri Bildirim</h2>
+        <form class="inline-form" data-feedback-form>
+          <input name="subject" placeholder="Konu">
+          <input name="body" placeholder="Mesaj" required>
+          <button type="submit">Gönder</button>
+        </form>
+        <div id="feedback-list" class="record-list"></div>
+      </article>
+      <article id="raporlar" class="panel-card" data-roles="admin">
+        <h2>Raporlar</h2>
+        <div id="reports-list" class="record-list"></div>
+      </article>
+      <article id="gorusmeler" class="panel-card" data-roles="admin,koc,koordinator,veli">
+        <h2>Görüşmeler</h2>
+        <form class="inline-form" data-meeting-form data-roles="admin,koc,koordinator">
+          <input name="student" placeholder="Öğrenci" required>
+          <input name="note" placeholder="Görüş notu" required>
+          <button type="submit">Ekle</button>
+        </form>
+        <div id="meetings-list" class="record-list"></div>
+      </article>
+      <article id="mesajlar" class="panel-card" data-roles="admin,koc,koordinator,veli">
+        <h2>Mesajlar</h2>
+        <form class="inline-form" data-message-form>
+          <input name="from" placeholder="Gönderen" required>
+          <input name="to" placeholder="Alıcı" required>
+          <input name="body" placeholder="Mesaj" required>
+          <button type="submit">Gönder</button>
+        </form>
+        <div id="messages-list" class="record-list"></div>
+      </article>
+      <article id="loglar" class="panel-card" data-roles="admin">
+        <h2>Log Kayıtları</h2>
+        <div id="logs-list" class="record-list"></div>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öğrenci Kayıt | KARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <header class="form-header">
+    <a class="brand compact" href="index.html"><img src="kare-logo.svg" alt="" width="44" height="44"><span><strong>KARE</strong><small>Öğrenci kayıt</small></span></a>
+    <a class="ghost-button" href="login.html">Giriş yap</a>
+  </header>
+  <main class="form-page">
+    <section class="form-intro" data-animate>
+      <p class="eyebrow">Öğrenci Kayıt Formu</p>
+      <h1>Başvuruyu tek ekranda tamamlayın.</h1>
+      <p>Form gönderildiğinde başvuru yerel API’ye kaydedilir. `KARE_API_BASE` tanımlanırsa aynı veri dış sisteme de iletilir.</p>
+    </section>
+    <form class="data-form" data-api-form data-endpoint="api/applications/student">
+      <fieldset>
+        <legend>Öğrenci Bilgileri</legend>
+        <label>Ad <input name="ad" required></label>
+        <label>Soyad <input name="soyad" required></label>
+        <label>Telefon <input name="telefon" type="tel" placeholder="05XXXXXXXXX" required></label>
+        <label>E-posta <input name="email" type="email" placeholder="ornek@mail.com"></label>
+        <label>Doğum Tarihi <input name="dogumTarih" type="date" required></label>
+      </fieldset>
+      <fieldset>
+        <legend>Eğitim Bilgileri</legend>
+        <label>Sınıf
+          <select name="sinif" required>
+            <option value="">Seçiniz</option>
+            <option value="ortaokul_8_lgs">Ortaokul 8. sınıf (LGS HAZIRLIK)</option>
+            <option value="lise_9">Lise 9. sınıf</option>
+            <option value="lise_10">Lise 10. sınıf</option>
+            <option value="lise_11">Lise 11. sınıf</option>
+            <option value="lise_12_yks">Lise 12. sınıf (YKS HAZIRLIK)</option>
+            <option value="mezun_yks">Mezun (YKS HAZIRLIK)</option>
+          </select>
+        </label>
+        <label>Okul Türü
+          <select name="okulTuru" required>
+            <option value="">Seçiniz</option>
+            <option value="devlet">Devlet Okulu</option>
+            <option value="ozel">Özel Okul</option>
+            <option value="acikogretim">Açık Öğretim</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </label>
+        <label>Son Sene Okul Puanı
+          <select name="sonSeneOkulPuani" required>
+            <option value="">Seçiniz</option>
+            <option value="95_100">95-100</option><option value="90_95">90-95</option><option value="85_90">85-90</option><option value="80_85">80-85</option><option value="75_80">75-80</option><option value="70_alti">70 altı</option>
+          </select>
+        </label>
+        <label>Günlük çalışma süresi
+          <select name="gunlukDersCalismaSuresi" required>
+            <option value="">Seçiniz</option>
+            <option value="0_1_saat">0-1 saat</option><option value="1_3_saat">1-3 saat</option><option value="3_5_saat">3-5 saat</option><option value="5_saat_ve_uzeri">5 saat ve üzeri</option>
+          </select>
+        </label>
+        <label class="wide">Hedef <textarea name="hedef" rows="3" required placeholder="Kazanmak istediğiniz lise / üniversite / bölüm"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>İletişim ve Veli</legend>
+        <label>İl
+          <select name="il" data-city-select required><option value="">Yükleniyor...</option></select>
+        </label>
+        <label>İlçe
+          <select name="ilce" data-district-select required disabled><option value="">Önce il seçiniz</option></select>
+        </label>
+        <label>Nerede kalıyorsunuz?
+          <select name="kaldigiYer" required>
+            <option value="">Seçiniz</option>
+            <option value="ev">Ev</option><option value="okul_yurdu">Okul yurdu</option><option value="yurt">Yurt</option><option value="medrese">Medrese</option>
+          </select>
+        </label>
+        <label>Veli Ad <input name="veliAd" required></label>
+        <label>Veli Soyad <input name="veliSoyad" required></label>
+        <label>Veli Telefon <input name="veliTelefon" type="tel" required></label>
+        <label class="wide">Bu programdan kimin vasıtası ile haberdar oldunuz? <textarea name="duyumKaynagi" rows="2" required placeholder="Örn: Ahmet Yılmaz - 05XXXXXXXXX"></textarea></label>
+        <label class="wide">Adres <textarea name="adres" rows="3"></textarea></label>
+        <label class="wide">Ek Not <textarea name="ekNot" rows="3"></textarea></label>
+      </fieldset>
+      <label class="check-row"><input name="kvkk" value="accepted" type="checkbox" required> Kişisel verilerimin başvuru süreci için işlenmesini kabul ediyorum.</label>
+      <button class="primary-button" type="submit">Kaydı tamamla</button>
+      <output class="form-status" aria-live="polite"></output>
+    </form>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

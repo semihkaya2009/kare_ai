@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KARE Rehber Uygulaması</title>
+  <meta name="description" content="KARE Kariyer ve Rehberlik Egitimi icin modern rehber takip, kocluk ve raporlama platformu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" data-animate>
+      <a class="brand" href="#top" aria-label="KARE ana sayfa">
+        <img src="kare-logo.svg" alt="" width="46" height="46">
+        <span>
+          <strong>KARE</strong>
+          <small>Kariyer ve Rehberlik Egitimi</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Ana menü">
+        <a href="#surecler">Süreçler</a>
+        <a href="#roller">Roller</a>
+        <a href="panel.html">Panel</a>
+        <a href="#raporlar">Raporlar</a>
+        <a href="student_form.html">Öğrenci Kaydı</a>
+      </nav>
+
+      <a class="header-action" href="login.html">Giriş Yap</a>
+      <button class="menu-button" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" aria-label="Mobil menü">
+      <a href="#surecler">Süreçler</a>
+      <a href="#roller">Roller</a>
+      <a href="panel.html">Panel</a>
+      <a href="#raporlar">Raporlar</a>
+      <a href="student_form.html">Öğrenci Kaydı</a>
+      <a href="coach_form.html">Koç Başvurusu</a>
+      <a href="login.html">Giriş Yap</a>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy" data-animate>
+          <p class="eyebrow">KARE-Rehber Uygulaması</p>
+          <h1>Öğrenci takibini sade, hızlı ve şeffaf hale getiren rehberlik platformu.</h1>
+          <p class="hero-text">Koç görüşmeleri, veli onayı, koordinator erişimi, SMS hatırlatmaları ve yıl sonu raporlari tek bir akışta bulusur.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="login.html">Giriş yap</a>
+            <a class="ghost-button" href="student_form.html">Kayıt oluştur</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="KARE platform paneli" data-animate>
+          <div class="orbital-card card-blue">
+            <span>312</span>
+            <small>Aktif öğrenci</small>
+          </div>
+          <div class="orbital-card card-orange">
+            <span>48</span>
+            <small>Bugünkü görüşme</small>
+          </div>
+          <div class="panel-preview">
+            <div class="panel-topline">
+              <img src="kare-logo.svg" alt="" width="56" height="56">
+              <div>
+                <strong>Rehber Takip</strong>
+                <span>Canlı durum özeti</span>
+              </div>
+            </div>
+            <div class="pulse-grid">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="timeline-mini">
+              <div><b></b><span>Koç notu girildi</span><em>09:20</em></div>
+              <div><b></b><span>Admin onayı bekliyor</span><em>10:05</em></div>
+              <div><b></b><span>Veli paneline açıldı</span><em>12:40</em></div>
+            </div>
+          </div>
+          <div class="orbital-card card-green">
+            <span>96%</span>
+            <small>Zamanında takip</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="logo-strip" aria-label="Platform özellikleri" data-animate>
+        <span>SMS bilgilendirme</span>
+        <span>Log kayıtları</span>
+        <span>İl bazlı filtre</span>
+        <span>Veli görünürlüğü</span>
+      </section>
+
+      <section id="surecler" class="section">
+        <div class="section-heading" data-animate>
+          <p class="eyebrow">Kayıt ve eşleştirme</p>
+          <h2>Başvurudan rehber görüşmesine kadar akıcı süreç.</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-card blue" data-animate>
+            <span>01</span>
+            <h3>Öğrenci kaydi</h3>
+            <p>Ön kayıt formu, telefon görüşmesi, kesin kayıt ve SMS ile giriş bilgileri.</p>
+          </article>
+          <article class="process-card orange" data-animate>
+            <span>02</span>
+            <h3>Koç havuzu</h3>
+            <p>Onaylanan öğretmenler havuza alinir, ogrencilerle kontrollü şekilde eşleşir.</p>
+          </article>
+          <article class="process-card green" data-animate>
+            <span>03</span>
+            <h3>Koordinatör atama</h3>
+            <p>İl bazlı filtreleme, toplu seçim ve toplu eşleştirme ile vakif sureci hızlanır.</p>
+          </article>
+          <article class="process-card gray" data-animate>
+            <span>04</span>
+            <h3>Görüş takibi</h3>
+            <p>Koç notları kaydedilir, admin tarafından onaylanır ve veli paneline açılır.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="roller" class="section role-section">
+        <div class="section-heading" data-animate>
+          <p class="eyebrow">Roller</p>
+          <h2>Her kullanıcı icin net yetki, net ekran.</h2>
+        </div>
+        <div class="role-tabs" data-animate>
+          <button class="role-tab active" type="button" data-role="admin">Admin</button>
+          <button class="role-tab" type="button" data-role="koc">Koç</button>
+          <button class="role-tab" type="button" data-role="koordinator">Koordinatör</button>
+          <button class="role-tab" type="button" data-role="veli">Veli / Öğrenci</button>
+        </div>
+        <div class="role-stage" data-animate>
+          <div class="role-copy">
+            <h3 id="role-title">Admin operasyon merkezi</h3>
+            <p id="role-text">Tum kullanıcılar, eşleştirmeler, SMS işlemleri, gorus notları, loglar ve sistem istatistikleri tek ekranda yönetilir.</p>
+          </div>
+          <ul id="role-list">
+            <li>Kullanici ekleme ve güncelleme</li>
+            <li>Öğrenci-koc ve ogrenci-koordinator eslestirme</li>
+            <li>Gorusme onayi, log takibi ve SMS gönderimi</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="panel" class="section dashboard-section">
+        <div class="section-heading" data-animate>
+          <p class="eyebrow">Panel deneyimi</p>
+          <h2>Yoğun bilgiyi sade, taranabilir ve renkli bir ritme indirger.</h2>
+        </div>
+        <div class="dashboard" data-animate>
+          <aside class="dash-sidebar">
+            <img src="kare-logo.svg" alt="" width="52" height="52">
+            <a class="active" href="panel.html">Özet</a>
+            <a href="panel.html">Görüşmeler</a>
+            <a href="panel.html">Eşleştirme</a>
+            <a href="panel.html">Mesajlar</a>
+          </aside>
+          <div class="dash-main">
+            <div class="metric-row">
+              <div><strong>128</strong><span>Onay bekleyen not</span></div>
+              <div><strong>24</strong><span>Eksik gorusme</span></div>
+              <div><strong>7</strong><span>İl bazlı takip</span></div>
+            </div>
+            <div class="student-card">
+              <div>
+                <span class="status-dot"></span>
+                <strong>Ayse K.</strong>
+                <p>Haftalik rehber görüşmesi tamamlandi. Veli görünürlüğü icin admin onayi bekleniyor.</p>
+              </div>
+              <button type="button">Onayla</button>
+            </div>
+            <div class="chart-bars" aria-label="Gorusme grafigi">
+              <span style="--h:48%"></span>
+              <span style="--h:72%"></span>
+              <span style="--h:58%"></span>
+              <span style="--h:86%"></span>
+              <span style="--h:64%"></span>
+              <span style="--h:92%"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="raporlar" class="section report-section">
+        <div class="section-heading" data-animate>
+          <p class="eyebrow">Raporlama</p>
+          <h2>Yil sonu itirazlarini azaltan izlenebilir veri.</h2>
+        </div>
+        <div class="report-grid">
+          <article data-animate><b>Gelişime bakış</b><span>Öğrenci gelisim eğilimleri</span></article>
+          <article data-animate><b>Koç performansi</b><span>Zamanında yapilan gorusmeler</span></article>
+          <article data-animate><b>Aktiflik</b><span>Aktif / pasif ogrenci durumu</span></article>
+          <article data-animate><b>Dağılım</b><span>İl bazlı ogrenci haritası</span></article>
+        </div>
+      </section>
+
+      <section id="iletisim" class="cta-section" data-animate>
+        <div>
+          <p class="eyebrow">Başlangıç</p>
+          <h2>KARE icin hizli, sade ve ölçeklenebilir bir rehberlik deneyimi.</h2>
+        </div>
+        <div class="cta-actions">
+          <a class="primary-button" href="student_form.html">Öğrenci kaydı</a>
+          <a class="ghost-button light" href="coach_form.html">Koç başvurusu</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş Yap | KARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <main class="auth-layout">
+    <section class="auth-card" data-animate>
+      <a class="brand compact" href="index.html">
+        <img src="kare-logo.svg" alt="" width="46" height="46">
+        <span><strong>KARE</strong><small>Rehber paneli</small></span>
+      </a>
+      <h1>Giriş Yap</h1>
+      <p>Panel, başvuru, görüş ve mesaj akışlarını yönetmek için oturum açın.</p>
+      <form class="form-stack" data-api-form data-endpoint="api/login" data-success="panel.html">
+        <label>Telefon
+          <input name="phone" type="tel" autocomplete="username" placeholder="05557770042" required>
+        </label>
+        <label>Şifre
+          <input name="password" type="password" autocomplete="current-password" placeholder="kare2027" required>
+        </label>
+        <button class="primary-button" type="submit">Giriş yap</button>
+        <output class="form-status" aria-live="polite"></output>
+      </form>
+      <div class="demo-credentials">
+        <b>Demo hesaplar</b>
+        <span>Gerçek KARE hesabınla giriş yapabilirsin.</span>
+        <span>Demo Admin: 05557770042 / kare2027</span>
+        <span>Demo Koç: 05550000001 / koc2027</span>
+        <span>Demo Koordinatör: 05550000002 / vakif2027</span>
+        <span>Demo Öğrenci: 05551234567 / ogrenci2027</span>
+        <span>Demo Veli: 05559876543 / veli2027</span>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

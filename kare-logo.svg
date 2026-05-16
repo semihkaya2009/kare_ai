@@ -1,0 +1,11 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">KARE logosu</title>
+  <rect x="10" y="10" width="66" height="66" rx="7" fill="#2F83B9"/>
+  <rect x="84" y="10" width="66" height="66" rx="7" fill="#FF8412"/>
+  <rect x="10" y="84" width="66" height="66" rx="7" fill="#5BA343"/>
+  <rect x="84" y="84" width="66" height="66" rx="7" fill="#717B79"/>
+  <path d="M31 29H47V50L65 29H84L61 55L85 76H64L47 60V76H31V29Z" fill="white"/>
+  <path d="M111 29H128L149 76H131L128 68H110L107 76H90L111 29ZM124 56L119 43L114 56H124Z" fill="white"/>
+  <path d="M30 104H55C68 104 76 111 76 123C76 131 72 137 65 140L78 156H59L49 143H46V156H30V104ZM54 130C58 130 61 128 61 124C61 120 58 118 54 118H46V130H54Z" fill="white"/>
+  <path d="M100 104H142V118H116V124H139V136H116V142H143V156H100V104Z" fill="white"/>
+</svg>
